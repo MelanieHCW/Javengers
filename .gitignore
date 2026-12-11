@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Build
+target/
+out/
+build/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
