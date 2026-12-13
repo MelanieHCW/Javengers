@@ -19,9 +19,10 @@ public final class TangleLogic {
     private boolean over = false;
 
 
+    /** Feld aus Text: '.' frei, '#' Hindernis, 'S' Start. */
     public TangleLogic(int playerCount, String... rows) { // rows = das Anfangsfeld als String[], mit Strings in der Länge vom Array selber
-        if (playerCount < 1 || playerCount > 4) {
-            throw new IllegalArgumentException("1 bis 4 Spieler");
+        if (playerCount < 2 || playerCount > 4) {
+            throw new IllegalArgumentException("2 bis 4 Spieler (Bots mitgezählt)");
         }
         this.playerCount = playerCount;
         this.size = rows.length;
@@ -51,6 +52,11 @@ public final class TangleLogic {
         }
         checkStuck(); // falls der Start schon eingesperrt ist
     }
+
+
+    //gamelogic
+
+
 
     /** Der Spieler der am Zug ist, versucht einen move in Richtung d zu machen */
     public MoveResult move(Direction d){
@@ -112,5 +118,69 @@ public final class TangleLogic {
 
     private boolean isInside(Pos p) {
         return p.x() >= 0 && p.y() >= 0 && p.x() < size && p.y() < size; // return true, wenn die Position p innerhalb des Rasters liegt, false, wenn sie außerhalb liegt
+    }
+
+
+
+
+    // Getter
+
+
+    /** Inhalt des Feldes p. */
+    public Tile getTile(Pos p) {
+        return board[p.y()][p.x()];
+    }
+
+    /** Spielernummer, die das Feld p gesetzt hat, sonst -1. */
+    public int getPlayerAt(Pos p) {
+        return playerAtPosition[p.y()][p.x()];
+    }
+
+    public int getCurrentPlayer() {
+        return current;
+    }
+
+    public int getPlayerCount() {
+        return playerCount;
+    }
+
+    public Pos getHead() {
+        return head;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isOver() {
+        return over;
+    }
+
+    /** Spielernummer, die festsaß, sonst -1. */
+    public int getStuckPlayer() {
+        return stuckPlayer;
+    }
+
+    public int getScore(int player) {
+        return scores[player];
+    }
+
+
+
+    // wincheck
+
+
+
+    /** Hat der Spieler gewonnen? Wer die meisten Punkte hat, gewinnt. Bei Gleichstand mehrere. */
+    public boolean isWinner(int player) {
+        if (!over) {
+            return false;
+        }
+        for (int score : scores) {
+            if (score > scores[player]) { // geht alle scores von allen Spielern durch und schaut, ob einer davon größer ist -> wenn ja ist unser player nicht der winner
+                return false;
+            }
+        }
+        return true;
     }
 }
