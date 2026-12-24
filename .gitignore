@@ -6,6 +6,7 @@ target/
 out/
 build/
 *.class
+.gradle
 
 # IDEs
 .idea/
