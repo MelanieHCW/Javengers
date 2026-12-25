@@ -1,6 +1,6 @@
 package games.tangle;
 
-/** Spielregeln von Tangle, ohne JavaFX. */
+/** Spielregeln von Tangle (aus meinem GameJam, aus Python übersetzt und überarbeitet), ohne JavaFX. */
 public final class TangleLogic {
     static final int POINTS_PER_TILE = 1; // +1 Punkt für jeden Zug
     static final int STUCK_PENALTY = 5; // -5 Punkte, für den, der nicht mehr drangekommen ist
