@@ -22,30 +22,59 @@ public class Arcade {
 
         // Menüpunkte
         Text muenze = new Text("Münze einwerfen");
-        muenze.setFill(Color.web("#ffd34f"));
+        muenze.setFill(Color.web("#ffd34f")); // gelb = ausgewählt
         muenze.setFont(Font.font(28));
 
         Text bestenliste = new Text("Bestenliste");
         bestenliste.setFill(Color.WHITE);
         bestenliste.setFont(Font.font(20));
 
-        Text einstellungen = new Text("Einstellungen");
-        einstellungen.setFill(Color.WHITE);
-        einstellungen.setFont(Font.font(20));
-
         // Stapelt die Texte untereinander und zentriert sie
-        VBox menue = new VBox(20, muenze, bestenliste, einstellungen);
+        VBox menue = new VBox(20, muenze, bestenliste);
         menue.setLayoutX(250);
         menue.setLayoutY(100);
         menue.setPrefSize(300, 250);
         menue.setAlignment(Pos.CENTER);
 
-        Pane flaeche = new Pane(bildschirm, menue);
-        Scene scene = new Scene(flaeche, 800, 500);
+        Pane flaeche = new Pane(bildschirm, menue); // Fläche mit Rechteck und Menü
+        Scene scene = new Scene(flaeche, 800, 500); // Fenster 800 x 500
 
-       
-        
-        stage.setScene(scene);
+        // Beide Menüpunkte in einem Array
+        Text[] menuePunkte = {muenze, bestenliste};
+        int[] auswahl = {0}; // welcher Punkt ist ausgewählt
+
+        scene.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.DOWN) {
+                auswahl[0]++;
+                if (auswahl[0] >= menuePunkte.length) {
+                    auswahl[0] = 0; // wieder nach oben
+                }
+            }
+
+            if (event.getCode() == KeyCode.UP) {
+                auswahl[0]--;
+                if (auswahl[0] < 0) {
+                    auswahl[0] = menuePunkte.length - 1; // nach unten
+                }
+            }
+
+            // Enter bestätigt die Auswahl
+            if (event.getCode() == KeyCode.ENTER) {
+                System.out.println("Enter gedrückt: " + auswahl[0]);
+                menuePunkte[auswahl[0]].setText("Ausgewählt!");
+            }
+
+            // Farben aktualisieren
+            for (int i = 0; i < menuePunkte.length; i++) {
+                if (i == auswahl[0]) {
+                    menuePunkte[i].setFill(Color.web("#ffd34f"));
+                } else {
+                    menuePunkte[i].setFill(Color.WHITE);
+                }
+            }
+        });
+
+        stage.setScene(scene); // Szene ins Fenster setzen
         stage.show();
     }
 }
