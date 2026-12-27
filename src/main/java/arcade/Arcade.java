@@ -10,6 +10,9 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.scene.Group;
+import javafx.scene.layout.StackPane;
+import javafx.beans.binding.Bindings;
 
 /** Der Automat: Fenster, Raum, Menü, Wechsel zwischen den Screens. */
 public class Arcade {
@@ -37,11 +40,20 @@ public class Arcade {
         menue.setAlignment(Pos.CENTER);
 
         Pane flaeche = new Pane(bildschirm, menue); // Fläche mit Rechteck und Menü
-        Scene scene = new Scene(flaeche, 800, 500); // Fenster 800 x 500
+        flaeche.setPrefSize(800, 500);
+        StackPane rahmen = new StackPane(new Group(flaeche));
+        Scene scene = new Scene(rahmen, 800, 500);
+
+        // Anpassen des Bildes wenn sich die Größe ändert
+        var zoom = Bindings.min(
+                scene.widthProperty().divide(800),
+                scene.heightProperty().divide(500));
+        flaeche.scaleXProperty().bind(zoom);
+        flaeche.scaleYProperty().bind(zoom);
 
         // Beide Menüpunkte in einem Array
-        Text[] menuePunkte = {muenze, bestenliste};
-        int[] auswahl = {0}; // welcher Punkt ist ausgewählt
+        Text[] menuePunkte = { muenze, bestenliste };
+        int[] auswahl = { 0 }; // welcher Punkt ist ausgewählt
 
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.DOWN) {
