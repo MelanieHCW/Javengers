@@ -11,14 +11,11 @@ public interface ArcadeGame {
     // Karte des Spiels für die Jeton-Wahl
     GameInfo info();
 
-    // Startet eine neue Runde
-    void start();
-
     // Startet eine neue Runde und gibt die Spielfläche zurück, immer 800x500 groß.
     Pane start(List<Player> players, GameHost host);
 
     // Der Automat gibt hier jede gedrückte Taste ans Spiel weiter.
-    void handleKey(KeyCode key);
+    void onKey(KeyCode key);
 
     // Pausiert die laufende Runde
     void pause();

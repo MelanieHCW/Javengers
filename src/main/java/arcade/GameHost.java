@@ -4,7 +4,7 @@ public interface GameHost {
 
     void showTurn(Player player);
 
-    void ShowInfo(String text);
+    void showInfo(String text);
 
     void finish(GameResult result);
 }
