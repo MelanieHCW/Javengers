@@ -24,9 +24,10 @@ public class Arcade {
 
         // Hintergrund mit Automat (vorläufig)
         ImageView hintergrund = new ImageView(
-        new Image(getClass().getResourceAsStream("/hintergrund.png")));
+                new Image(getClass().getResourceAsStream("/hintergrund.png")));
         hintergrund.setX(-300); // Bild ragt links und rechts über das 800er-Feld
         hintergrund.setY(-150); // und oben und unten
+
         // Menüpunkte
         Text muenze = new Text("Münze einwerfen");
         muenze.setFill(Color.web("#ffd34f")); // gelb = ausgewählt
@@ -36,6 +37,13 @@ public class Arcade {
         bestenliste.setFill(Color.WHITE);
         bestenliste.setFont(Font.font(20));
 
+        // Pfeil, startet neben "Münze einwerfen"
+        Text pfeil = new Text("▶");
+        pfeil.setFill(Color.web("#ffd34f"));
+        pfeil.setFont(Font.font(36));
+        pfeil.setX(265);
+        pfeil.setY(273);
+
         // Menü genau auf dem Bildschirm im Bild
         VBox menue = new VBox(20, muenze, bestenliste);
         menue.setLayoutX(250);
@@ -43,7 +51,7 @@ public class Arcade {
         menue.setPrefSize(300, 209);
         menue.setAlignment(Pos.CENTER);
 
-        Pane flaeche = new Pane(hintergrund, menue);
+        Pane flaeche = new Pane(hintergrund, menue, pfeil);
         flaeche.setPrefSize(800, 500);
         StackPane rahmen = new StackPane(new Group(flaeche));
         Scene scene = new Scene(rahmen, 800, 500);
@@ -58,6 +66,11 @@ public class Arcade {
         // Beide Menüpunkte in einem Array
         Text[] menuePunkte = {muenze, bestenliste};
         int[] auswahl = {0}; // welcher Punkt ist ausgewählt
+
+        // Position und Größe des Pfeils für jeden Menüpunkt
+        int[] pfeilX = {265, 323};
+        int[] pfeilY = {273, 324};
+        int[] pfeilGroesse = {36, 26};
 
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.DOWN) {
@@ -83,10 +96,13 @@ public class Arcade {
                 }
             }
 
-            // Farben aktualisieren
+            // Farben aktualisieren und Pfeil bewegen
             for (int i = 0; i < menuePunkte.length; i++) {
                 if (i == auswahl[0]) {
                     menuePunkte[i].setFill(Color.web("#ffd34f"));
+                    pfeil.setX(pfeilX[i]);
+                    pfeil.setY(pfeilY[i]);
+                    pfeil.setFont(Font.font(pfeilGroesse[i]));
                 } else {
                     menuePunkte[i].setFill(Color.WHITE);
                 }
