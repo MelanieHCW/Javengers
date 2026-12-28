@@ -14,9 +14,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.scene.shape.Rectangle;
+import java.util.List;
 
 /** Der Automat: Fenster, Raum, Menü, Wechsel zwischen den Screens. */
 public class Arcade {
+    private final Highscore ergebnisse = new Highscore();
 
     /** Baut das Hauptmenü auf und zeigt das Fenster. */
     public void start(Stage stage) {
@@ -24,9 +27,10 @@ public class Arcade {
 
         // Hintergrund mit Automat (vorläufig)
         ImageView hintergrund = new ImageView(
-        new Image(getClass().getResourceAsStream("/hintergrund.png")));
+                new Image(getClass().getResourceAsStream("/hintergrund.png")));
         hintergrund.setX(-300); // Bild ragt links und rechts über das 800er-Feld
         hintergrund.setY(-150); // und oben und unten
+
         // Menüpunkte
         Text muenze = new Text("Münze einwerfen");
         muenze.setFill(Color.web("#ffd34f")); // gelb = ausgewählt
@@ -36,6 +40,19 @@ public class Arcade {
         bestenliste.setFill(Color.WHITE);
         bestenliste.setFont(Font.font(20));
 
+        // Pfeil, startet neben "Münze einwerfen"
+        Text pfeil = new Text("▶");
+        pfeil.setFill(Color.web("#ffd34f"));
+        pfeil.setFont(Font.font(36));
+        pfeil.setX(257);
+        pfeil.setY(273);
+
+
+        Rectangle box = new Rectangle(283, 241, 234, 42); // x, y, Breite, Höhe
+        box.setFill(Color.TRANSPARENT);      // innen durchsichtig
+        box.setStroke(Color.web("#ffd34f")); // gelber Rand
+        box.setStrokeWidth(3);
+
         // Menü genau auf dem Bildschirm im Bild
         VBox menue = new VBox(20, muenze, bestenliste);
         menue.setLayoutX(250);
@@ -43,7 +60,14 @@ public class Arcade {
         menue.setPrefSize(300, 209);
         menue.setAlignment(Pos.CENTER);
 
-        Pane flaeche = new Pane(hintergrund, menue);
+        VBox highscoreBox = new VBox();
+        highscoreBox.setLayoutX(250);
+        highscoreBox.setLayoutY(179);
+        highscoreBox.setPrefSize(300, 209);
+        highscoreBox.setAlignment(Pos.CENTER);
+        highscoreBox.setVisible(false);
+
+        Pane flaeche = new Pane(hintergrund, box, menue, pfeil, highscoreBox);
         flaeche.setPrefSize(800, 500);
         StackPane rahmen = new StackPane(new Group(flaeche));
         Scene scene = new Scene(rahmen, 800, 500);
@@ -59,7 +83,30 @@ public class Arcade {
         Text[] menuePunkte = {muenze, bestenliste};
         int[] auswahl = {0}; // welcher Punkt ist ausgewählt
 
+        // Position und Größe des Pfeils für jeden Menüpunkt
+        int[] pfeilX = {257, 323};
+        int[] pfeilY = {273, 324};
+        int[] pfeilGroesse = {36, 26};
+
+        int[] boxX = {283, 341};
+        int[] boxY = {241, 297};
+        int[] boxBreite = {234, 118};
+        int[] boxHoehe = {42, 33};
+
+       
+
         scene.setOnKeyPressed(event -> {
+            
+             if (highscoreBox.isVisible()) {
+                if(event.getCode() == KeyCode.ESCAPE) {
+                    highscoreBox.setVisible(false); // Bestenliste zu
+                    menue.setVisible(true);         // Menü wieder da
+                    pfeil.setVisible(true);
+                    box.setVisible(true);
+                }
+                return;
+            }
+
             if (event.getCode() == KeyCode.DOWN) {
                 auswahl[0]++;
                 if (auswahl[0] >= menuePunkte.length) {
@@ -79,18 +126,29 @@ public class Arcade {
                 if (auswahl[0] == 0) {
                     System.out.println("Münze eingeworfen"); // später: Jetons
                 } else {
-                    System.out.println("Bestenliste"); // später: Bestenliste
+                    highscoreBox.setVisible(true);
+                    menue.setVisible(false);
+                    pfeil.setVisible(false);
+                    box.setVisible(false);
                 }
-            }
+        }
 
-            // Farben aktualisieren
+            // Farben aktualisieren und Pfeil bewegen
             for (int i = 0; i < menuePunkte.length; i++) {
                 if (i == auswahl[0]) {
                     menuePunkte[i].setFill(Color.web("#ffd34f"));
+                    pfeil.setX(pfeilX[i]);
+                    pfeil.setY(pfeilY[i]);
+                    pfeil.setFont(Font.font(pfeilGroesse[i]));
+                    box.setX(boxX[i]);
+                    box.setY(boxY[i]);
+                    box.setWidth(boxBreite[i]);
+                    box.setHeight(boxHoehe[i]);
                 } else {
                     menuePunkte[i].setFill(Color.WHITE);
                 }
             }
+
         });
 
         stage.setScene(scene); // Szene ins Fenster setzen
