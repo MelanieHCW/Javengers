@@ -15,9 +15,11 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.shape.Rectangle;
+import java.util.List;
 
 /** Der Automat: Fenster, Raum, Menü, Wechsel zwischen den Screens. */
 public class Arcade {
+    private final Highscore ergebnisse = new Highscore();
 
     /** Baut das Hauptmenü auf und zeigt das Fenster. */
     public void start(Stage stage) {
@@ -45,6 +47,7 @@ public class Arcade {
         pfeil.setX(257);
         pfeil.setY(273);
 
+
         Rectangle box = new Rectangle(283, 241, 234, 42); // x, y, Breite, Höhe
         box.setFill(Color.TRANSPARENT);      // innen durchsichtig
         box.setStroke(Color.web("#ffd34f")); // gelber Rand
@@ -57,7 +60,14 @@ public class Arcade {
         menue.setPrefSize(300, 209);
         menue.setAlignment(Pos.CENTER);
 
-        Pane flaeche = new Pane(hintergrund, box, menue, pfeil);
+        VBox highscoreBox = new VBox();
+        highscoreBox.setLayoutX(250);
+        highscoreBox.setLayoutY(179);
+        highscoreBox.setPrefSize(300, 209);
+        highscoreBox.setAlignment(Pos.CENTER);
+        highscoreBox.setVisible(false);
+
+        Pane flaeche = new Pane(hintergrund, box, menue, pfeil, highscoreBox);
         flaeche.setPrefSize(800, 500);
         StackPane rahmen = new StackPane(new Group(flaeche));
         Scene scene = new Scene(rahmen, 800, 500);
@@ -83,7 +93,20 @@ public class Arcade {
         int[] boxBreite = {234, 118};
         int[] boxHoehe = {42, 33};
 
+       
+
         scene.setOnKeyPressed(event -> {
+            
+             if (highscoreBox.isVisible()) {
+                if(event.getCode() == KeyCode.ESCAPE) {
+                    highscoreBox.setVisible(false); // Bestenliste zu
+                    menue.setVisible(true);         // Menü wieder da
+                    pfeil.setVisible(true);
+                    box.setVisible(true);
+                }
+                return;
+            }
+
             if (event.getCode() == KeyCode.DOWN) {
                 auswahl[0]++;
                 if (auswahl[0] >= menuePunkte.length) {
@@ -103,9 +126,12 @@ public class Arcade {
                 if (auswahl[0] == 0) {
                     System.out.println("Münze eingeworfen"); // später: Jetons
                 } else {
-                    System.out.println("Bestenliste"); // später: Bestenliste
+                    highscoreBox.setVisible(true);
+                    menue.setVisible(false);
+                    pfeil.setVisible(false);
+                    box.setVisible(false);
                 }
-            }
+        }
 
             // Farben aktualisieren und Pfeil bewegen
             for (int i = 0; i < menuePunkte.length; i++) {
@@ -122,6 +148,7 @@ public class Arcade {
                     menuePunkte[i].setFill(Color.WHITE);
                 }
             }
+
         });
 
         stage.setScene(scene); // Szene ins Fenster setzen
