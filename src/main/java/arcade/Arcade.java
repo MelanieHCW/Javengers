@@ -14,6 +14,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.scene.shape.Rectangle;
 
 /** Der Automat: Fenster, Raum, Menü, Wechsel zwischen den Screens. */
 public class Arcade {
@@ -41,8 +42,13 @@ public class Arcade {
         Text pfeil = new Text("▶");
         pfeil.setFill(Color.web("#ffd34f"));
         pfeil.setFont(Font.font(36));
-        pfeil.setX(265);
+        pfeil.setX(257);
         pfeil.setY(273);
+
+        Rectangle box = new Rectangle(283, 241, 234, 42); // x, y, Breite, Höhe
+        box.setFill(Color.TRANSPARENT);      // innen durchsichtig
+        box.setStroke(Color.web("#ffd34f")); // gelber Rand
+        box.setStrokeWidth(3);
 
         // Menü genau auf dem Bildschirm im Bild
         VBox menue = new VBox(20, muenze, bestenliste);
@@ -51,7 +57,7 @@ public class Arcade {
         menue.setPrefSize(300, 209);
         menue.setAlignment(Pos.CENTER);
 
-        Pane flaeche = new Pane(hintergrund, menue, pfeil);
+        Pane flaeche = new Pane(hintergrund, box, menue, pfeil);
         flaeche.setPrefSize(800, 500);
         StackPane rahmen = new StackPane(new Group(flaeche));
         Scene scene = new Scene(rahmen, 800, 500);
@@ -68,9 +74,14 @@ public class Arcade {
         int[] auswahl = {0}; // welcher Punkt ist ausgewählt
 
         // Position und Größe des Pfeils für jeden Menüpunkt
-        int[] pfeilX = {265, 323};
+        int[] pfeilX = {257, 323};
         int[] pfeilY = {273, 324};
         int[] pfeilGroesse = {36, 26};
+
+        int[] boxX = {283, 341};
+        int[] boxY = {241, 297};
+        int[] boxBreite = {234, 118};
+        int[] boxHoehe = {42, 33};
 
         scene.setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.DOWN) {
@@ -103,6 +114,10 @@ public class Arcade {
                     pfeil.setX(pfeilX[i]);
                     pfeil.setY(pfeilY[i]);
                     pfeil.setFont(Font.font(pfeilGroesse[i]));
+                    box.setX(boxX[i]);
+                    box.setY(boxY[i]);
+                    box.setWidth(boxBreite[i]);
+                    box.setHeight(boxHoehe[i]);
                 } else {
                     menuePunkte[i].setFill(Color.WHITE);
                 }
