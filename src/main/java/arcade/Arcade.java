@@ -47,9 +47,8 @@ public class Arcade {
         pfeil.setX(257);
         pfeil.setY(273);
 
-
         Rectangle box = new Rectangle(283, 241, 234, 42); // x, y, Breite, Höhe
-        box.setFill(Color.TRANSPARENT);      // innen durchsichtig
+        box.setFill(Color.TRANSPARENT); // innen durchsichtig
         box.setStroke(Color.web("#ffd34f")); // gelber Rand
         box.setStrokeWidth(3);
 
@@ -67,7 +66,27 @@ public class Arcade {
         highscoreBox.setAlignment(Pos.CENTER);
         highscoreBox.setVisible(false);
 
-        Pane flaeche = new Pane(hintergrund, box, menue, pfeil, highscoreBox);
+        // Spielauswahl im Menü
+        Text ticTacToe = new Text("Tic-Tac-Toe");
+        ticTacToe.setFill(Color.WHITE);
+        ticTacToe.setFont(Font.font(20));
+
+        Text tangle = new Text("Tangle");
+        tangle.setFill(Color.WHITE);
+        tangle.setFont(Font.font(20));
+
+        Text hangman = new Text("Hangman");
+        hangman.setFill(Color.WHITE);
+        hangman.setFont(Font.font(20));
+
+        VBox jetonBox = new VBox(20, ticTacToe, tangle, hangman);
+        jetonBox.setLayoutX(250);
+        jetonBox.setLayoutY(179);
+        jetonBox.setPrefSize(300, 209);
+        jetonBox.setAlignment(Pos.CENTER);
+        jetonBox.setVisible(false);
+
+        Pane flaeche = new Pane(hintergrund, box, menue, pfeil, highscoreBox, jetonBox);
         flaeche.setPrefSize(800, 500);
         StackPane rahmen = new StackPane(new Group(flaeche));
         Scene scene = new Scene(rahmen, 800, 500);
@@ -80,27 +99,35 @@ public class Arcade {
         flaeche.scaleYProperty().bind(zoom);
 
         // Beide Menüpunkte in einem Array
-        Text[] menuePunkte = {muenze, bestenliste};
-        int[] auswahl = {0}; // welcher Punkt ist ausgewählt
+        Text[] menuePunkte = { muenze, bestenliste };
+        int[] auswahl = { 0 }; // welcher Punkt ist ausgewählt
 
         // Position und Größe des Pfeils für jeden Menüpunkt
-        int[] pfeilX = {257, 323};
-        int[] pfeilY = {273, 324};
-        int[] pfeilGroesse = {36, 26};
+        int[] pfeilX = { 257, 323 };
+        int[] pfeilY = { 273, 324 };
+        int[] pfeilGroesse = { 36, 26 };
 
-        int[] boxX = {283, 341};
-        int[] boxY = {241, 297};
-        int[] boxBreite = {234, 118};
-        int[] boxHoehe = {42, 33};
-
-       
+        int[] boxX = { 283, 341 };
+        int[] boxY = { 241, 297 };
+        int[] boxBreite = { 234, 118 };
+        int[] boxHoehe = { 42, 33 };
 
         scene.setOnKeyPressed(event -> {
-            
-             if (highscoreBox.isVisible()) {
-                if(event.getCode() == KeyCode.ESCAPE) {
+
+            if (highscoreBox.isVisible()) {
+                if (event.getCode() == KeyCode.ESCAPE) {
                     highscoreBox.setVisible(false); // Bestenliste zu
-                    menue.setVisible(true);         // Menü wieder da
+                    menue.setVisible(true); // Menü wieder da
+                    pfeil.setVisible(true);
+                    box.setVisible(true);
+                }
+                return;
+            }
+
+            if (jetonBox.isVisible()) {
+                if (event.getCode() == KeyCode.ESCAPE) {
+                    jetonBox.setVisible(false); // Bestenliste zu
+                    menue.setVisible(true); // Menü wieder da
                     pfeil.setVisible(true);
                     box.setVisible(true);
                 }
@@ -124,14 +151,17 @@ public class Arcade {
             // Enter bestätigt die Auswahl
             if (event.getCode() == KeyCode.ENTER) {
                 if (auswahl[0] == 0) {
-                    System.out.println("Münze eingeworfen"); // später: Jetons
+                    jetonBox.setVisible(true);
+                    menue.setVisible(false);
+                    pfeil.setVisible(false);
+                    box.setVisible(false);
                 } else {
                     highscoreBox.setVisible(true);
                     menue.setVisible(false);
                     pfeil.setVisible(false);
                     box.setVisible(false);
                 }
-        }
+            }
 
             // Farben aktualisieren und Pfeil bewegen
             for (int i = 0; i < menuePunkte.length; i++) {
